@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para Mi Morena</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ffe3ec, #ffd6f5);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+        margin-top: 40px;
+        color: #a80043;
+        text-shadow: 0 0 8px #fff;
+    }
+
+    #pantallaNombre {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        animation: fadeIn 1s;
+    }
+
+    #pantallaMensaje {
+        display: none;
+        animation: fadeIn 1s;
+    }
+
+    #inputNombre {
+        padding: 12px;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        border: 1px solid #ff4d88;
+        width: 70%;
+        max-width: 300px;
+        outline: none;
+        text-align: center;
+    }
+
+    #btnEntrar {
+        margin-top: 20px;
+        background: #ff4d88;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+    #btnEntrar:hover {
+        transform: scale(1.05);
+    }
+
+    #mensajeCompleto {
+        margin-top: 40px;
+        font-size: 1.3rem;
+        color: #5a0032;
+        padding: 0 20px;
+    }
+
+    .corazon {
+        position: fixed;
+        color: red;
+        font-size: 24px;
+        animation: flotar 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-800px) scale(1.8); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<!-- PANTALLA 1: INGRESAR NOMBRE -->
+<div id="pantallaNombre">
+    <h1>❤️ Ingresa tu nombre ❤️</h1>
+    <input id="inputNombre" type="text" placeholder="Escríbelo aquí..." />
+    <button id="btnEntrar">Continuar</button>
+</div>
+
+<!-- PANTALLA 2: MENSAJE -->
+<div id="pantallaMensaje">
+    <h1 id="tituloMensaje">Para ti ❤️</h1>
+    <p id="mensajeCompleto">
+        Mi morena hermosa…<br><br>
+        Desde que llegaste, mi mundo se volvió más bonito.<br>
+        Tú no eres cualquier persona, eres mi paz y mi alegría.<br>
+        Me encantas más de lo que mis palabras pueden explicar.<br>
+        Eres la que ilumina mis días con solo existir.<br>
+        Te quiero de una forma que ni yo sabía que podía querer.<br><br>
+        ❤️ Con cariño, tuyo siempre ❤️
+    </p>
+</div>
+
+<audio id="musica" autoplay loop>
+    <source src="tu_cancion.mp3" type="audio/mpeg" />
+</audio>
+
+<script>
+// Botón para pasar de pantalla
+const btnEntrar = document.getElementById("btnEntrar");
+const inputNombre = document.getElementById("inputNombre");
+const pantallaNombre = document.getElementById("pantallaNombre");
+const pantallaMensaje = document.getElementById("pantallaMensaje");
+const tituloMensaje = document.getElementById("tituloMensaje");
+
+btnEntrar.addEventListener("click", () => {
+    const nombre = inputNombre.value.trim();
+    if(nombre === "") return;
+
+    tituloMensaje.innerText = `Para ti, ${nombre} ❤️`;
+
+    pantallaNombre.style.display = "none";
+    pantallaMensaje.style.display = "block";
+});
+
+// Crear corazones flotando
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤";
+    corazon.style.left = Math.random() * window.innerWidth + "px";
+    corazon.style.bottom = "-20px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => corazon.remove(), 6000);
+}
+setInterval(crearCorazon, 500);
+</script>
+</body>
+</html>
